@@ -35,7 +35,7 @@ ul{margin:0;padding-left:1.1em}li{margin:0 0 12px}li::marker{color:var(--muted)}
 .card h3{margin-bottom:12px}.card p,.card li{font-size:22px;color:var(--ink2)}
 .n{font-size:56px;font-weight:650;line-height:1;margin-bottom:8px;font-variant-numeric:tabular-nums}
 figure{margin:0;display:flex;flex-direction:column;min-height:0}
-figure img{display:block;max-width:100%;max-height:560px;object-fit:contain;border:1px solid var(--line);border-radius:10px;background:#fcfcfb}
+figure img{display:block;max-width:100%;max-height:640px;object-fit:contain;border:1px solid var(--line);border-radius:10px;background:#fcfcfb}
 .shot img{box-shadow:0 4px 18px rgba(0,0,0,.08)}
 .good{color:var(--good)}.bad{color:var(--bad)}.lean{color:var(--lean)}
 .tag{font-weight:650}
@@ -55,6 +55,7 @@ code{font:500 .85em ui-monospace,SFMono-Regular,Menlo,monospace;background:#f1f0
 .stack{display:flex;flex-direction:column;justify-content:center}
 .ver{display:flex;gap:14px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line);font-size:21px}
 .ver b{min-width:46px}
+.ver.bl{font-size:29px;padding:16px 0}.ver.bl b{min-width:300px}
 /* speaker notes (N) */
 .notes{display:none}
 #notes{position:fixed;left:0;right:0;bottom:0;max-height:34vh;overflow:auto;background:#1d1d1c;color:#f2f1ec;
@@ -80,10 +81,29 @@ code{font:500 .85em ui-monospace,SFMono-Regular,Menlo,monospace;background:#f1f0
   <h1 style="font-size:80px;max-width:1300px">Which posts work?</h1>
   <p class="lead" style="font-size:34px">Data-driven content recommendations for Hidalga's LinkedIn, Instagram and Facebook, and a
     tool the team can rerun every month.</p>
-  <p class="small" style="margin-top:40px">Grace Schmidt · November 2026<br>
+  <p class="small" style="margin-top:40px">Grace Schmidt · December 2026<br>
     Tool: <a href="https://graceschmidt1.github.io/MSDS-Capstone-26/">graceschmidt1.github.io/MSDS-Capstone-26</a></p>
   <aside class="notes"><p>Thanks for making the time. About 20 minutes of slides, then a live demo and the rest of the hour
     for your questions and what Hidalga wants next.</p></aside>
+</section>
+
+<!-- 1b ─ Bottom line -->
+<section class="slide">
+  <p class="kicker">The bottom line</p>
+  <h2>Format matters on LinkedIn; most other choices don't, yet</h2>
+  <div class="body">
+    <div style="max-width:1400px">
+      <div class="ver bl"><b class="tag good">Do more</b><span>LinkedIn Documents: about 3× the typical rate for their reach (10 of 13 beat it)</span></div>
+      <div class="ver bl"><b class="tag bad">Do less</b><span>LinkedIn Link posts: only 2 of 18 beat their reach</span></div>
+      <div class="ver bl"><b class="muted">Doesn't matter yet</b><span>Pillar, segment, timing and boost: choose them on strategy</span></div>
+      <div class="ver bl"><b class="muted">Noise</b><span>Facebook's ups and downs: the audience is too small to read changes</span></div>
+      <div class="ver bl"><b class="muted">Unexplained</b><span>LinkedIn reach fell to about a quarter of its Q2 level from July, for every format</span></div>
+      <div class="ver bl"><b>The tool</b><span>A web page that reruns all of this on new exports in about 40 seconds</span></div>
+    </div>
+  </div>
+  <aside class="notes"><p>Everything after this slide supports these six points. If time runs short, this slide and the
+    demo are the meeting.</p>
+    <p>The reach drop is the one I can't explain from the data; it's on the last slide as a question for you.</p></aside>
 </section>
 
 <!-- 2 ─ The question -->
@@ -184,8 +204,8 @@ code{font:500 .85em ui-monospace,SFMono-Regular,Menlo,monospace;background:#f1f0
   <h2>Small posts naturally have high rates, so compare each post with its reach</h2>
   <div class="body">
     <figure><img src="img/reach.png" alt="Engagement rate against impressions for each platform, with a curve for the typical rate at each reach"></figure>
-    <p class="cap">Each dot is a post; the black line is the typical rate for that many impressions (a spline fitted per
-      platform). A post's <b>lift</b> is how far it sits above or below the line. Every result that follows compares lift,
+    <p class="cap">Each dot is a post; the black line is the typical rate for that many impressions (a median curve fitted
+      per platform). A post's <b>lift</b> is how far it sits above or below the line. Every result that follows compares lift,
       not raw rate. The ends of each line follow single posts; the firm verdicts hold with those posts removed.</p>
   </div>
   <aside class="notes"><p>Without this, the analysis just rediscovers audience size. Example: early on “video is the worst
@@ -238,8 +258,9 @@ code{font:500 .85em ui-monospace,SFMono-Regular,Menlo,monospace;background:#f1f0
   </div>
   <aside class="notes"><p>Document = the PDF/carousel-style LinkedIn post. All 13 ran July–September 2026. Compared only
     with the 14 Image posts from the same quarter, they're still +13.8 points (p = 0.01), so it isn't just the quarter.
-    Caveat: Documents reached fewer people (median 79 impressions vs 299 for Image), so we don't know yet if the gap holds
-    at higher reach.</p>
+    Their low reach is mostly the quarter: LinkedIn reach fell from a median of 352 to 88 impressions in Q3 for every
+    format. Within Q3, Documents had 79 impressions against 108 for Image posts and still drew more interactions (13
+    against 9.5). Not yet tested at normal reach.</p>
     <p>Image baselines: 78 Facebook, 88 Instagram, 77 LinkedIn posts. A count model of interactions agrees: Documents
     3.3×, Links 0.58× the interactions at the same reach.</p>
     <p>Format is the only factor whose joint test survives the multiple-comparison correction (LinkedIn and
@@ -263,8 +284,8 @@ code{font:500 .85em ui-monospace,SFMono-Regular,Menlo,monospace;background:#f1f0
             <tr><td>Paid boost</td><td class="num">–</td><td class="num">–</td><td class="num">0.96</td></tr>
           </tbody>
         </table>
-        <p class="cap">Joint Wald tests from a regression of lift on every option (robust standard errors),
-          Benjamini–Hochberg adjusted p-values. Below 0.05 = evidence that the options differ.</p>
+        <p class="cap">Lower = stronger evidence that the options differ, after correcting for many comparisons; below
+          0.05 counts.</p>
       </div>
       <div class="card" style="align-self:start"><h3>What that means</h3>
         <p>Choose pillar and segment on strategy, not on past engagement. With ~125 posts per platform, only differences of
@@ -273,7 +294,9 @@ code{font:500 .85em ui-monospace,SFMono-Regular,Menlo,monospace;background:#f1f0
           about 15).</p></div>
     </div>
   </div>
-  <aside class="notes"><p>A null result is still useful: it says the team isn't leaving engagement on the table by
+  <aside class="notes"><p>Method: joint Wald tests from a regression of lift on every option (robust standard errors),
+    with Benjamini–Hochberg adjusted p-values.</p>
+    <p>A null result is still useful: it says the team isn't leaving engagement on the table by
     choosing pillars and segments for business reasons.</p>
     <p>“No detectable difference” is not “no difference”: with more posts some of these may separate.</p>
     <p>This covers the segments the 2026 experiments targeted (Technical Leader in Q2, Operations + Financial in Q3):
@@ -287,11 +310,11 @@ code{font:500 .85em ui-monospace,SFMono-Regular,Menlo,monospace;background:#f1f0
   <p class="kicker">How sure are we?</p>
   <h2>Better than guessing, but individual posts stay hard to predict</h2>
   <div class="body">
-    <figure><img src="img/models.png" alt="Held-out R squared and AUC for each platform, mean and one standard deviation"></figure>
+    <figure><img src="img/models_deck.png" style="max-height:510px" alt="Held-out R squared and AUC for each platform, mean and one standard deviation"></figure>
     <p class="cap">Scores on posts the models didn't see (5-fold cross-validation × 10, mean ± 1 SD). Instagram's rate is
       partly predictable (R² 0.44, mostly from reach); Facebook's isn't. Whether a post beats its reach is predicted
-      at AUC 0.64–0.67 on every platform: useful for ranking a plan, not for promising a number. Trained on Jan–Jun and
-      tested on Jul–Sep, only LinkedIn's ranking holds up (AUC 0.61), so the tool marks Facebook's scores as rough.</p>
+      at AUC 0.64–0.67 on every platform: useful for ranking a plan, not for promising a number. Trained on posts up to June
+      and tested on Jul–Sep, only LinkedIn's ranking holds up (AUC 0.61), so the tool marks Facebook's scores as rough.</p>
   </div>
   <aside class="notes"><p>Rigor behind every verdict: a choice is “Do more / Do less” only if it survives the
     multiple-comparison correction AND holds whether reach is modelled with 3, 4 or 5 spline knots.</p>
@@ -304,8 +327,8 @@ code{font:500 .85em ui-monospace,SFMono-Regular,Menlo,monospace;background:#f1f0
   <p class="kicker">A closer look</p>
   <h2>Facebook's recent rise is a swing, not a trend</h2>
   <div class="body">
-    <div class="cols c55">
-      <figure><img src="img/quarters.png" alt="Share of posts beating their reach by quarter for each platform"></figure>
+    <div class="cols" style="grid-template-columns:1.6fr 1fr">
+      <figure><img src="img/quarters_deck.png" alt="Share of posts beating their reach by quarter for each platform"></figure>
       <div>
         <p>Facebook went 18% → 61% → 27% → 69% of posts beating their reach, quarter by quarter.</p>
         <ul class="small"><li>Median <b>17 impressions</b> per post: one or two interactions move a rate by 5–15 points</li>
@@ -334,12 +357,12 @@ code{font:500 .85em ui-monospace,SFMono-Regular,Menlo,monospace;background:#f1f0
   <p class="kicker">The tool</p>
   <h2>A web page: drop in the files, read the results</h2>
   <div class="body">
-    <div class="cols c2">
+    <div class="cols" style="grid-template-columns:0.75fr 1.35fr">
       <figure class="shot"><img src="img/tool_inputs.png" alt="The tool's input screen with three drop boxes"></figure>
-      <figure class="shot"><img src="img/tool_linkedin.png" alt="The LinkedIn results tab with verdicts and a chart"></figure>
+      <figure class="shot"><img src="img/tool_linkedin_verdicts.png" alt="The LinkedIn tab's verdict rows: Do more Document, Do less Link, Promising Multi-Image, Watch Oncology Technical Leader"></figure>
     </div>
     <p class="cap">Left: master workbook (required), new exports and a plan of upcoming posts (both optional). Right: the
-      LinkedIn tab, with the 90-day check, the verdicts and every choice on a chart. Results download as Excel, a one-page
+      verdicts on the LinkedIn tab, which also shows the 90-day check and every choice on a chart. Results download as Excel, a one-page
       HTML report, or all files. Python runs inside the browser, so <b>no file leaves the computer</b>.</p>
   </div>
   <aside class="notes"><p>Same code as the command-line version; results match to 13 decimal places. Hosted free on GitHub
@@ -351,10 +374,10 @@ code{font:500 .85em ui-monospace,SFMono-Regular,Menlo,monospace;background:#f1f0
   <p class="kicker">Live demo</p>
   <h2>Monthly update in four steps</h2>
   <div class="body">
-    <div class="cols c55">
+    <div class="cols" style="grid-template-columns:1.05fr 1fr">
       <div>
         <ol style="padding-left:1.2em">
-          <li>Open <a href="https://graceschmidt1.github.io/MSDS-Capstone-26/"><b>graceschmidt1.github.io/MSDS-Capstone-26</b></a></li>
+          <li style="white-space:nowrap">Open <a href="https://graceschmidt1.github.io/MSDS-Capstone-26/"><b>graceschmidt1.github.io/MSDS-Capstone-26</b></a></li>
           <li>Drop in the latest master, plus whichever new Loomly / LinkedIn exports you have</li>
           <li><b>Make recommendations</b> (~40 s)</li>
           <li>Download the new master and keep it; read the tabs or share the HTML report</li>
@@ -362,7 +385,7 @@ code{font:500 .85em ui-monospace,SFMono-Regular,Menlo,monospace;background:#f1f0
         <p class="cap" style="margin-top:20px">Demo: v1 + the September Loomly workbook rebuilds v2 exactly (17 new posts),
           with warnings for 3 untagged posts and 6 LinkedIn posts on Loomly's numbers.</p>
       </div>
-      <figure class="shot"><img src="img/tool_update.png" alt="The Data update tab after adding the September exports"></figure>
+      <figure class="shot"><img src="img/tool_update_print.png" alt="The Data update tab after adding the September exports"></figure>
     </div>
   </div>
   <aside class="notes"><p>Live: open the page, “use the master saved in the repo” for a plain run, or v1 + 092026 workbook
@@ -400,7 +423,7 @@ code{font:500 .85em ui-monospace,SFMono-Regular,Menlo,monospace;background:#f1f0
   <div class="body">
     <div class="cols c2">
       <div class="card"><h3>Limits</h3>
-        <ul><li>391 posts, about 125 per platform: only differences above ~3–6 points show</li>
+        <ul><li>390 posts, about 125 per platform: only differences above ~3–6 points show</li>
           <li>Associations in past posts, not causes</li>
           <li>The targeting experiments ran all of Q2–Q3 2026, so they can't be told apart from a time trend</li>
           <li>Post text is cut at 200 characters, so length and calls to action can't be tested</li></ul></div>
@@ -443,6 +466,7 @@ code{font:500 .85em ui-monospace,SFMono-Regular,Menlo,monospace;background:#f1f0
   <h2>Questions for Hidalga</h2>
   <div class="body">
     <ul style="font-size:34px;max-width:1350px">
+      <li>What changed on LinkedIn around July 1? Reach fell to about a quarter of its Q2 level.</li>
       <li>Does the monthly workflow fit the team? Who would run it and keep the master?</li>
       <li>Can we get full post text out of Loomly?</li>
       <li>Is a planned format test (Document vs Image) possible next quarter?</li>

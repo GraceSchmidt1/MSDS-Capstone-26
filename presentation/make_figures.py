@@ -83,12 +83,12 @@ def formats():
     _save(fig, "formats.png")
 
 
-def models():
+def models(size=(11, 3.4), name="models.png"):
     """How predictable each platform is: held-out R² (rate) and AUC (beats its reach), mean ± 1 SD over 50 splits."""
     cv = pd.read_csv(EVAL / "cv_mean_sd.csv")
     r2 = cv[(cv["metric"] == "r2") & (cv["model"] == "Elastic net")].set_index("platform")
     auc = cv[(cv["metric"] == "auc") & (cv["model"] == "Random forest")].set_index("platform")
-    fig, axes = plt.subplots(1, 2, figsize=(11, 3.4))
+    fig, axes = plt.subplots(1, 2, figsize=size)
     for ax, d, ref, label in [(axes[0], r2, 0, "Held-out R², engagement rate (elastic net)"),
                               (axes[1], auc, 0.5, "Held-out AUC, beats its reach (random forest)")]:
         y = np.arange(len(PLATFORMS))
@@ -106,12 +106,12 @@ def models():
         ax.set_title(label)
         ax.grid(axis="y", visible=False)
     fig.tight_layout()
-    _save(fig, "models.png")
+    _save(fig, name)
 
 
-def quarters(prepared, config):
+def quarters(prepared, config, size=(8.5, 4), name="quarters.png"):
     """Share of posts that beat their reach, by quarter: Facebook swings, the others stay steadier."""
-    fig, ax = plt.subplots(figsize=(8.5, 4))
+    fig, ax = plt.subplots(figsize=size)
     for p in PLATFORMS:
         fs = build_features(prepared, p, config)
         perf = performance(fs, config)
@@ -131,7 +131,7 @@ def quarters(prepared, config):
     ax.set_ylim(0, 100)
     ax.set_ylabel("Posts that beat their reach (%)")
     fig.tight_layout()
-    _save(fig, "quarters.png")
+    _save(fig, name)
 
 
 def main():
@@ -143,6 +143,8 @@ def main():
     formats()
     models()
     quarters(prepared, config)
+    models((11, 4.6), "models_deck.png")                      # taller versions so the slides' charts fill the space
+    quarters(prepared, config, (8.5, 5.6), "quarters_deck.png")
 
 
 if __name__ == "__main__":
