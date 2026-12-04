@@ -396,6 +396,13 @@ below and in the report (Table 2, Table A1 reach-only rows, Tables A4–A5, powe
   then 88 in Q3 2026 for every format. Within Q3, Documents had a median of 79 impressions (IQR 64–82) against 108 (68–189)
   for the 14 Image posts (Mann–Whitney p = 0.07), and still drew more interactions (median 13 against 9.5). "Do more"
   stands, qualified: Documents have only run in a low-reach quarter. (`linkedin_reach.csv`)
+- **LinkedIn's Q3 reach drop is unexplained.** Monthly median impressions: 355 (May), 210 (June), then 85, 92, 72
+  (Jul–Sep); Image posts 359 (Q2) → 108 (Q3). Not boosting (1 boosted post in Q2, 1 in Q3), posting frequency (every 2
+  days throughout), weekend or after-11 posting, data source (Q3 LinkedIn-native 89 vs Loomly 79), or export age (Q3
+  native posts exported 40+ days after posting 85 vs under 40 days 90.5; Spearman 0.05, p = 0.79). Q3 posts get 0.29×
+  the impressions of earlier posts, and 0.44× (0.32–0.61, p < 0.001) after format, pillar, boost and timing. Report §4.4
+  asks Hidalga to check LinkedIn page analytics (followers, employee reshares, account/platform change around July 1).
+  (run `2026-12-03_review_checks`, `reach_drop.csv`, script commit `0f28c8e`)
 - **"Beats its reach" definition unchanged.** The code always used `reach_spline`: residual above the median training
   residual. Because the curve is a median regression, the median lift is 0.000 on every platform; the rule agrees with
   "lift > 0" for 97.6% (FB), 96.9% (IG), 99.3% (LI) of posts, and 47% of posts beat their reach (ties at the cut count as
