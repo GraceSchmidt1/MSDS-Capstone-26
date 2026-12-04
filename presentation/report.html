@@ -89,7 +89,7 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);font-si
     <li><b>Findings.</b> Format is the one choice that clearly matters. <span class="good tag">LinkedIn Documents</span>
       average 14 points above Image posts after reach, about three times the typical LinkedIn rate, and the gap holds
       when Documents are compared only with Image posts from the same quarter. <span class="bad tag">LinkedIn Link
-      posts</span> trail by 3. Content pillar, ICP segment, timing and paid boost show no detectable difference at this
+      posts</span> trail by 3, a smaller effect that depends on how reach is modeled. Content pillar, ICP segment, timing and paid boost show no detectable difference at this
       sample size, including the segments targeted in Hidalga's 2026 experiments. Facebook's recent improvement is part
       of a quarter-to-quarter swing on a very small audience.</li>
     <li><b>Deliverable.</b> A web page that adds new exports to the master, reruns the analysis and reports plain
@@ -209,7 +209,8 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);font-si
   post seen by 1,000 needs a hundred. Without adjusting for this, any choice that tends to reach more people looks
   worse. For each platform, a median regression on a cubic spline in log₂(impressions) (four knots) gives the typical
   rate for a post's reach. A post's <b>lift</b> is its rate minus that typical rate, and it <b>beats its reach</b> when its
-  lift is above the platform's median lift.</p>
+  lift is above the platform's median lift. Because the curve is itself a median, that median lift is zero, so this
+  matches “lift above zero” for 97–99% of posts, and about half of each platform's posts beat their reach by design.</p>
 <figure>
   <img src="img/reach.png" alt="Engagement rate against impressions for each platform, with the typical-rate curve">
   <figcaption><b>Figure 1. Engagement rate falls as reach grows.</b> Each dot is a post (impressions on a log scale); the
@@ -268,11 +269,11 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);font-si
 </figure>
 <p>LinkedIn Document posts average <b>14 points</b> more lift than Image posts (95% interval 6 to 23), and 77% (10 of 13)
   beat their reach. That is a large effect: at the reach Documents typically get (median 79 impressions), the typical
-  LinkedIn rate is about 7.7%, while Documents reached a median of 22.8%, roughly three times as high. In absolute terms,
-  14 points at 79 impressions is about 11 more interactions per post. Documents so far have only run at low reach, so
-  whether the gap holds at LinkedIn's median reach (248 impressions, where it would mean about 35 more interactions) is
-  not yet known. In total interactions, Documents beat the Image posts of the same quarter (median 13 against 9.5) but
-  not Image posts over the whole year, which reached far more people (median 25 interactions on 299 impressions).</p>
+  LinkedIn rate is about 7.7%, while Documents had a median rate of 22.8%, roughly three times as high. In absolute terms,
+  14 points at 79 impressions is about 11 more interactions per post. Their low reach mostly reflects the quarter:
+  LinkedIn's median reach fell from 352 impressions in Q2 to 88 in Q3. Within Q3, Documents reached slightly fewer
+  people than Image posts (79 against 108 impressions, p = 0.07) yet still drew more interactions (median 13 against
+  9.5). Whether the gap holds at LinkedIn's usual reach (248 impressions, about 35 more interactions) is not yet known.</p>
 <p>The result holds in every check: all five sensitivity variants, 96% of bootstrap refits, every label definition and
   knot count, the experiment-period flag, the count model (Documents get 3.3 times the interactions of Image posts at
   the same reach, 95% interval 2.2 to 4.9) and each of the reach-curve fixes (+13.1 to +14.1 points). All 13 Documents ran
@@ -343,8 +344,8 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);font-si
 <h3>4.4 Facebook's recent rise is a swing, not a trend</h3>
 <figure>
   <img src="img/quarters.png" alt="Share of posts beating their reach by quarter for each platform" style="width:78%">
-  <figcaption><b>Figure 4. Share of posts that beat their reach, by quarter</b> (quarters with at least 10 posts; the dashed
-    line marks 50%). Facebook alternates between low and high quarters; LinkedIn's Q3 rise comes mostly from its
+  <figcaption><b>Figure 4. Share of posts that beat their reach, by quarter</b> (quarters with at least 10 posts). About
+    half of all posts beat their reach by design, so the dashed 50% line marks an average quarter, not a target. Facebook alternates between low and high quarters; LinkedIn's Q3 rise comes mostly from its
     Document posts; Instagram's Q3 dip is within normal variation.</figcaption>
 </figure>
 <p>The tool's 90-day check flagged Facebook as doing better recently (71% of recent posts beat their reach, against 38%
@@ -353,11 +354,10 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);font-si
   segment or timing, and not follower growth, which rose steadily from 6 to 18. With a median of 17 impressions per
   Facebook post, one or two interactions move a rate by 5 to 15 points. The recent rise is the latest upswing of this
   pattern, and the next quarter may swing back. The tool's reports now carry a caution note for Facebook.</p>
-<p>Instagram moved the other way, from 64% (23 of 36) of posts beating their reach in Q2 to 43% (15 of 35) in Q3. The drop
-  is not statistically clear (difference in lift p = 0.31; share p = 0.10), and no quarter effect remains once content
-  is in the model. It falls mostly on Image posts (67% to 33%), in a quarter when 20 of 35 Instagram posts were Thought
-  Leadership. LinkedIn's Q3 rise to 68% is mostly the Documents: without them, recent LinkedIn lift is +1.1 points. The
-  experiment period itself has no effect on lift on any platform once content is in the model.</p>
+<p>Instagram dipped from 64% (23 of 36) in Q2 to 43% (15 of 35) in Q3, a drop that is not statistically clear (p = 0.31
+  for lift, 0.10 for share) and disappears once content is in the model. LinkedIn's Q3 rise to 68% is mostly the
+  Documents (without them, recent lift is +1.1 points). The experiment period has no effect on lift on any platform
+  once content is in the model.</p>
 
 <h2 id="tool">5. The recommendation tool</h2>
 <p>The tool is a web page at <a href="https://graceschmidt1.github.io/MSDS-Capstone-26/">graceschmidt1.github.io/MSDS-Capstone-26</a>,
@@ -381,16 +381,19 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);font-si
   files that are not one of the known exports are refused with a clear message; two copies of the same export are
   refused; unknown post formats, untagged posts and LinkedIn posts on Loomly's numbers raise warnings; and if the
   exports hold nothing new, no new master is made.</p>
-<p><b>Status.</b> Hidalga has not run the tool yet. It will be handed over in a walkthrough with Joshua, Hidalga's
+<p><b>Status.</b> Hidalga has not run the tool yet. It will be handed over in a walkthrough with Joshua Upshaw, Hidalga's
   CEO, using the live page and the September exports.</p>
 
 <h2 id="recs">6. Recommendations</h2>
 <h3>Content</h3>
 <ul>
-  <li><span class="good tag">Do more</span> LinkedIn Documents.</li>
+  <li><span class="good tag">Do more</span> LinkedIn Documents. They engage a much higher share of the people who see
+    them; so far they have run only in a low-reach quarter, so check that they keep their lead at normal reach.</li>
   <li><span class="bad tag">Do less</span> LinkedIn Link posts; carry the link in a Document or image post instead.</li>
   <li><span class="lean tag">Keep testing</span> Instagram Carousel (about 15 more posts would settle it) and LinkedIn
     Multi-Image.</li>
+  <li><span class="lean tag">Keep testing</span> video on Facebook and Instagram: after reach the difference from images
+    is unclear, but the count model finds video lower, so track it rather than drop it.</li>
   <li>Choose pillar and segment on strategy; past engagement does not separate them by more than a few points.</li>
   <li>Read Facebook changes with caution until the audience is larger.</li>
   <li>Report total interactions next to the rate, as the August report suggested, so that high-reach posts are not
@@ -443,8 +446,9 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);font-si
     <code>2026-11-17_recommendations</code> (Figure 2, Table 3) and <code>2026-11-04_eval_framework</code> (Figure 3),
     and the v3 master (Figures 1 and 4). Appendix Tables A1–A3 come from runs <code>2026-10-25_step4_importance</code>,
     <code>2026-10-25_step5_sensitivity</code>, <code>2026-11-03_eval_label_reach_spline</code> and
-    <code>2026-11-04_eval_framework</code>; Tables A4–A5 and the descriptive and power figures come from the checks
-    logged in <code>FINDINGS.md</code> (December 2026).</li>
+    <code>2026-11-04_eval_framework</code>. Table 2, the reach-only rows of Table A1, Tables A4–A5, and the power,
+    quarter and reach figures in §4 come from run <code>2026-12-03_review_checks</code>
+    (<code>modeling/run_review_checks.py</code>).</li>
 </ul>
 
 <h2 id="refs">9. References</h2>
@@ -528,13 +532,13 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);font-si
   mean absolute error and every other group less than 0.06, which is why Instagram's R² is almost entirely reach.</p>
 
 <div class="tbl">
-<p class="tcap"><b>Table A3. Sensitivity variants</b> (Stage 1 OLS of LinkedIn engagement rate, robust standard errors):
+<p class="tcap"><b>Table A3. Baseline and five sensitivity variants</b> (Stage 1 OLS of LinkedIn engagement rate, robust standard errors):
   coefficient in points with 95% interval. Stage 1 controls for reach with a straight line, so its Document effect is
   smaller than the 14-point lift.</p>
 <table>
   <thead><tr><th>Variant</th><th class="num">Document vs. Image</th><th class="num">Link vs. Image</th></tr></thead>
   <tbody>
-    <tr><td>Main specification</td><td class="num">+12.5 (1.2 to 23.8)</td><td class="num">−0.2 (−6.8 to 6.3)</td></tr>
+    <tr><td><b>Baseline</b> (main specification)</td><td class="num">+12.5 (1.2 to 23.8)</td><td class="num">−0.2 (−6.8 to 6.3)</td></tr>
     <tr><td>Experiment-period flag added</td><td class="num">+12.7 (1.6 to 23.7)</td><td class="num">−0.5 (−6.2 to 5.2)</td></tr>
     <tr><td>Weighted by impressions</td><td class="num">+18.2 (7.5 to 28.9)</td><td class="num">−3.1 (−4.8 to −1.4)</td></tr>
     <tr><td>Log(1 + rate) outcome</td><td class="num">+8.4 (2.7 to 14.2)</td><td class="num">−3.7 (−7.4 to 0.1)</td></tr>

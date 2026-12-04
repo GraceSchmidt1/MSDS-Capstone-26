@@ -387,7 +387,19 @@ the tool; OLS with HC3 SEs; content = format, pillar, ICP and timing columns.
   - An unknown file was refused with the list of expected exports.
   - A plain run without exports took 35 s.
 
-## Report review checks (2026-12-03; scratchpad analysis on v3, not committed; reported in `presentation/report.html` §4 and Appendix)
+## Report review checks (2026-12-03; run `2026-12-03_review_checks` from `modeling/run_review_checks.py`, commit `f96cd2a`; reported in `presentation/report.html` §4 and Appendix)
+
+First done as scratchpad analysis on v3; now rerun through the run framework (seed 26), which reproduces every number
+below and in the report (Table 2, Table A1 reach-only rows, Tables A4–A5, power, quarters).
+
+- **Why Documents reached few people: mostly the quarter.** LinkedIn's median reach by quarter: 242 (Q4 2025), 318, 352,
+  then 88 in Q3 2026 for every format. Within Q3, Documents had a median of 79 impressions (IQR 64–82) against 108 (68–189)
+  for the 14 Image posts (Mann–Whitney p = 0.07), and still drew more interactions (median 13 against 9.5). "Do more"
+  stands, qualified: Documents have only run in a low-reach quarter. (`linkedin_reach.csv`)
+- **"Beats its reach" definition unchanged.** The code always used `reach_spline`: residual above the median training
+  residual. Because the curve is a median regression, the median lift is 0.000 on every platform; the rule agrees with
+  "lift > 0" for 97.6% (FB), 96.9% (IG), 99.3% (LI) of posts, and 47% of posts beat their reach (ties at the cut count as
+  not beating). Figures 1, 2, 4 and the 77%, 71% vs 38% and quarterly shares need no regeneration. (`label_check.csv`)
 
 Lift and verdicts as in the tool (`reach_spline`, 4 knots, run `2026-11-17_recommendations` settings).
 
