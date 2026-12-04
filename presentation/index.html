@@ -186,10 +186,14 @@ code{font:500 .85em ui-monospace,SFMono-Regular,Menlo,monospace;background:#f1f0
     <figure><img src="img/reach.png" alt="Engagement rate against impressions for each platform, with a curve for the typical rate at each reach"></figure>
     <p class="cap">Each dot is a post; the black line is the typical rate for that many impressions (a spline fitted per
       platform). A post's <b>lift</b> is how far it sits above or below the line. Every result that follows compares lift,
-      not raw rate.</p>
+      not raw rate. The ends of each line follow single posts; the firm verdicts hold with those posts removed.</p>
   </div>
   <aside class="notes"><p>Without this, the analysis just rediscovers audience size. Example: early on “video is the worst
-    format” — but videos were reaching more people. After reach, video is no different from images.</p>
+    format” — but videos were reaching more people. After reach, there's no clear difference on Facebook or LinkedIn,
+    and only a small, unsettled gap on Instagram.</p>
+    <p>If asked about the line's ends: the LinkedIn curve starts at 67% because of one 3-impression post, and Facebook's
+    rises at the right because of one 637-impression post. Clipping at 0, dropping posts under 5 impressions, and dropping
+    each platform's largest post leave Document “Do more” and Link “Do less” unchanged.</p>
     <p>Instagram shows it most clearly: rate falls steadily as impressions rise.</p></aside>
 </section>
 
@@ -227,12 +231,17 @@ code{font:500 .85em ui-monospace,SFMono-Regular,Menlo,monospace;background:#f1f0
   <div class="body">
     <figure><img src="img/formats.png" alt="Each format compared with Image after reach, with 95% intervals and the tool's verdicts"></figure>
     <p class="cap">Lift compared with Image posts on the same platform, with 95% bootstrap intervals; post counts in brackets.
-      <b class="good">LinkedIn Documents</b> average <b>+14 points</b> (77% beat their reach) and hold in every check;
-      <b class="bad">LinkedIn Links</b> trail by 3 points (11% beat their reach). Instagram Carousel and LinkedIn
-      Multi-Image are promising.</p>
+      <b class="good">LinkedIn Documents</b> average <b>+14 points</b>, about 3× the typical rate (10 of 13 beat their reach),
+      and still +13.8 against Image posts from the same quarter; <b class="bad">LinkedIn Links</b> trail by 3 points
+      (2 of 18). Instagram Carousel and LinkedIn Multi-Image are promising. No label = no clear difference, or fewer than
+      10 posts.</p>
   </div>
-  <aside class="notes"><p>Document = the PDF/carousel-style LinkedIn post. All 13 ran July–September 2026, so a
-    period-specific factor can't be fully ruled out; that's why “keep doing them and keep measuring”.</p>
+  <aside class="notes"><p>Document = the PDF/carousel-style LinkedIn post. All 13 ran July–September 2026. Compared only
+    with the 14 Image posts from the same quarter, they're still +13.8 points (p = 0.01), so it isn't just the quarter.
+    Caveat: Documents reached fewer people (median 79 impressions vs 299 for Image), so we don't know yet if the gap holds
+    at higher reach.</p>
+    <p>Image baselines: 78 Facebook, 88 Instagram, 77 LinkedIn posts. A count model of interactions agrees: Documents
+    3.3×, Links 0.58× the interactions at the same reach.</p>
     <p>Format is the only factor whose joint test survives the multiple-comparison correction (LinkedIn and
     Instagram).</p></aside>
 </section>
@@ -258,15 +267,19 @@ code{font:500 .85em ui-monospace,SFMono-Regular,Menlo,monospace;background:#f1f0
           Benjamini–Hochberg adjusted p-values. Below 0.05 = evidence that the options differ.</p>
       </div>
       <div class="card" style="align-self:start"><h3>What that means</h3>
-        <p>Choose pillar and segment on strategy, not on past engagement. The differences are small enough that ~125 posts
-          per platform can't separate them.</p>
+        <p>Choose pillar and segment on strategy, not on past engagement. With ~125 posts per platform, only differences of
+          about 3–6 points in lift could be detected, and none showed up.</p>
         <p>The tool lists each unsettled choice with roughly how many more posts would settle it (e.g. Instagram Carousel:
           about 15).</p></div>
     </div>
   </div>
   <aside class="notes"><p>A null result is still useful: it says the team isn't leaving engagement on the table by
     choosing pillars and segments for business reasons.</p>
-    <p>“No detectable difference” is not “no difference”: with more posts some of these may separate.</p></aside>
+    <p>“No detectable difference” is not “no difference”: with more posts some of these may separate.</p>
+    <p>This covers the segments the 2026 experiments targeted (Technical Leader in Q2, Operations + Financial in Q3):
+    after reach, none stands out, as the monthly reports also found on raw rates.</p>
+    <p>Instagram format passes as a group, and Carousel and Video pass on their own, but not with 5 spline knots, so they
+    stay “Promising” and “Watch”.</p></aside>
 </section>
 
 <!-- 9 ─ How sure -->
@@ -277,8 +290,8 @@ code{font:500 .85em ui-monospace,SFMono-Regular,Menlo,monospace;background:#f1f0
     <figure><img src="img/models.png" alt="Held-out R squared and AUC for each platform, mean and one standard deviation"></figure>
     <p class="cap">Scores on posts the models didn't see (5-fold cross-validation × 10, mean ± 1 SD). Instagram's rate is
       partly predictable (R² 0.44, mostly from reach); Facebook's isn't. Whether a post beats its reach is predicted
-      at AUC 0.64–0.67 on every platform: useful for ranking a plan, not for promising a number. The tool marks
-      Facebook's scores as rough.</p>
+      at AUC 0.64–0.67 on every platform: useful for ranking a plan, not for promising a number. Trained on Jan–Jun and
+      tested on Jul–Sep, only LinkedIn's ranking holds up (AUC 0.61), so the tool marks Facebook's scores as rough.</p>
   </div>
   <aside class="notes"><p>Rigor behind every verdict: a choice is “Do more / Do less” only if it survives the
     multiple-comparison correction AND holds whether reach is modelled with 3, 4 or 5 spline knots.</p>
@@ -306,7 +319,10 @@ code{font:500 .85em ui-monospace,SFMono-Regular,Menlo,monospace;background:#f1f0
   <aside class="notes"><p>The tool's 90-day check flagged Facebook as “doing better recently” (71% vs 38%). Rather
     than report that as a win, I tested it: it's the latest upswing of a quarter-to-quarter swing on a tiny audience.
     The report now carries a caution note for Facebook.</p>
-    <p>LinkedIn's rise is real but explained: it's the Document posts.</p></aside>
+    <p>LinkedIn's rise is real but explained: it's mostly the Document posts. Instagram dipped from 64% to 43% in Q3,
+    but that's within normal variation (p = 0.31) and mostly Image posts.</p>
+    <p>Experiment period = Q2–Q3 2026: Technical Leader focus Apr 20–Jun 15, then Operations + Financial Leader focus
+    Jun 15–Sep 30.</p></aside>
 </section>
 
 <!-- 11 ─ The tool -->
@@ -380,9 +396,9 @@ code{font:500 .85em ui-monospace,SFMono-Regular,Menlo,monospace;background:#f1f0
   <div class="body">
     <div class="cols c2">
       <div class="card"><h3>Limits</h3>
-        <ul><li>391 posts, about 125 per platform: only large effects show</li>
+        <ul><li>391 posts, about 125 per platform: only differences above ~3–6 points show</li>
           <li>Associations in past posts, not causes</li>
-          <li>The experiment period is the same as “Q2–Q3 2026”, so it can't be told apart from a time trend</li>
+          <li>The targeting experiments ran all of Q2–Q3 2026, so they can't be told apart from a time trend</li>
           <li>Post text is cut at 200 characters, so length and calls to action can't be tested</li></ul></div>
       <div class="card"><h3>Next</h3>
         <ul><li>Full post text from Loomly → test length and calls to action</li>

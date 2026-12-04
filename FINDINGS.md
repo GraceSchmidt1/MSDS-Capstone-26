@@ -387,6 +387,49 @@ the tool; OLS with HC3 SEs; content = format, pillar, ICP and timing columns.
   - An unknown file was refused with the list of expected exports.
   - A plain run without exports took 35 s.
 
+## Report review checks (2026-12-03; scratchpad analysis on v3, not committed; reported in `presentation/report.html` §4 and Appendix)
+
+Lift and verdicts as in the tool (`reach_spline`, 4 knots, run `2026-11-17_recommendations` settings).
+
+- **Reach-curve ends follow single posts.** The median spline passes through the most extreme post at each end: LinkedIn
+  starts at 66.7% (one 3-impression post), Facebook dips to −3.9% at 2 impressions and rises to 17.0% at its 637-impression
+  post, Instagram starts at 60% (one 5-impression post). Verdicts under three fixes:
+
+  | Variant | LI Document | LI Link | IG Carousel | Verdict changes |
+  |---|---|---|---|---|
+  | Main | +14.1 Do more | −2.9 Do less | +2.6 Promising | – |
+  | Expected rate clipped at 0 | +14.1 Do more | −2.9 Do less | +2.6 Promising | 0 |
+  | Posts < 5 impressions dropped (FB 8, LI 1) | +13.2 Do more | −3.0 Do less | +2.6 Promising | 4 (FB tags ↔ lean; LI Technical Leader Watch → none) |
+  | Also each platform's largest post dropped | +13.1 Do more | −3.1 Do less | +2.3 No clear difference | 6 (adds IG Carousel, IG Events) |
+
+  Firm verdicts are robust to the curve's ends; leaning verdicts are not.
+- **Document is not just a Q3 effect.** Within Q3 2026, Document (13) vs. Image (14): +13.8 pts (bootstrap 95% CI 5.8 to
+  22.8, Welch p 0.010, g 1.17); vs. all other Q3 posts (24): +13.5 (p 0.011). Q3 Image lift +0.9 vs. earlier Image +0.4
+  (p 0.68). Q3 LinkedIn formats: Image 14, Document 13, Video 5, Multi-Image 2, Simple Status 2, Link 1.
+- **Scale of the Document effect.** Typical LinkedIn rate at Document reach ≈ 7.7%; Document median rate 22.8% (≈ 3×).
+  Documents reach less: median 79 impressions vs. 299 for Image (Q3 LinkedIn overall 88). Median interactions: Document
+  13, Q3 Image 9.5, all Image 25. 14.1 pts ≈ 11 interactions at 79 impressions, ≈ 35 at the LinkedIn median of 248.
+- **Count model (negative binomial, offset log impressions, linear log2 reach covariate, HC0):** LI Document IRR 3.31
+  (2.24–4.91), Link 0.58 (0.47–0.73), Multi-Image 1.91; IG Carousel 1.19 (1.07–1.34), Video 0.71 (0.55–0.92); FB Video 0.24
+  (0.08–0.71). Poisson gives the same ratios. Agrees on Document / Link; Video looks worse because a straight-line reach
+  control does not absorb the curve (videos reach 6–10× more).
+- **Smallest detectable difference in lift (80% power, α 0.05):** even split FB 4.7 / IG 2.6 / LI 3.6 pts; a tag on 20% of
+  posts 5.8 / 3.2 / 4.5; formats vs. Image e.g. LI Document 5.5, IG Carousel 3.2, FB Multi-Image 6.6. SD of lift FB 9.1,
+  IG 5.2, LI 7.4.
+- **Instagram format passes the factor test (BH 0.017) and Carousel / Video pass BH (0.022 each)** but fail the 5-knot
+  check, so they are Promising / Watch.
+- **Reach-only baselines (same 50 splits, R² of rate):** line FB −0.06, IG 0.43, LI −0.24, pooled 0.17; spline FB 0.04,
+  IG 0.46 (≥ elastic net 0.44), LI −0.74 ± 1.36, pooled 0.20. Confirms Instagram's R² is reach.
+- **Time split (train ≤ 2026-06-30, test Jul–Sep):** FB test 36 posts (75% beat reach): EN R² −0.47, reach-only −0.35,
+  ridge AUC 0.29, forest 0.40. IG 35: EN R² 0.46, reach-only 0.52, AUC 0.50 / 0.54. LI 37 (86% beat): EN R² −0.25,
+  AUC 0.61 / 0.62 (0.61 / 0.61 without Documents; no Documents in training). Only LinkedIn's ranking carries forward.
+- **Instagram Q3 dip:** 64% (23/36) → 43% (15/35) beat reach; lift p 0.31, share Fisher p 0.10; mostly Image posts
+  (67% → 33%); 20 of 35 Q3 IG posts were Thought Leadership.
+- **Experiment period defined** (from Hidalga's monthly reports, `reports/`, not committed): Technical Leader focus Apr 20 –
+  Jun 15 2026; Operations (primary) + Financial (secondary) focus Jun 15 – Sep 30, 84% of Q3 posts targeting one or both;
+  planned Q3 shift to Carousel / Multi-Image / Document. The master flag covers Apr 1 – Sep 30 (217 posts). After reach no
+  segment differs (Table 3 of the report), consistent with the reports' raw-rate finding of segments within a few points.
+
 ## Methodological and code findings
 
 - **saga all-zero intercept (2026-11-02):** when every coefficient is zero, scikit-learn's saga stops after

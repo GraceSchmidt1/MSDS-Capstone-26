@@ -33,10 +33,12 @@ table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 th{color:var(--ink2);font-weight:600;font-size:14px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .tcap{margin:0 0 6px}
+.tnote{font-size:13.5px;color:var(--muted);margin:6px 0 18px}
 .good{color:var(--good)}.bad{color:var(--bad)}.lean{color:var(--lean)}.tag{font-weight:650}
 code{font:500 .86em ui-monospace,SFMono-Regular,Menlo,monospace;background:#f1f0ec;padding:1px 5px;border-radius:4px}
 .toc{font-size:15px;color:var(--ink2);columns:2;column-gap:32px;margin:20px 0 0;padding-left:1.2em}
 .toc li{margin:0 0 4px;break-inside:avoid}
+.refs li{font-size:15px;margin-bottom:8px}
 footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
 @media (max-width:600px){h1{font-size:30px}.toc{columns:1}body{font-size:16px}}
 @media print{
@@ -57,7 +59,7 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);font-si
   <h1>Which posts work?</h1>
   <p class="sub">Data-driven content recommendations for Hidalga's LinkedIn, Instagram and Facebook, and a tool the team
     can rerun every month</p>
-  <p class="byline">Grace Schmidt · November 2026 ·
+  <p class="byline">Grace Schmidt · December 2026 ·
     Tool: <a href="https://graceschmidt1.github.io/MSDS-Capstone-26/">graceschmidt1.github.io/MSDS-Capstone-26</a> ·
     Code: <a href="https://github.com/GraceSchmidt1/MSDS-Capstone-26">github.com/GraceSchmidt1/MSDS-Capstone-26</a> ·
     Slides: <a href="index.html">index.html</a></p>
@@ -70,6 +72,8 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);font-si
     <li><a href="#recs">Recommendations</a></li>
     <li><a href="#limits">Limitations and next steps</a></li>
     <li><a href="#repro">Reproducibility</a></li>
+    <li><a href="#refs">References</a></li>
+    <li><a href="#appendix">Appendix: supporting results</a></li>
   </ol>
 </header>
 
@@ -79,23 +83,26 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);font-si
     <li><b>Data.</b> About 35 overlapping Loomly and LinkedIn exports were combined into one versioned master workbook
       of 391 posts (September 2025 – September 2026) with one engagement-rate definition for every platform and complete
       pillar and ICP-segment tags.</li>
-    <li><b>Method.</b> Because small posts naturally have high engagement rates, every post is compared with the typical
-      rate for its reach. Effects are tested per platform with cross-validation, bootstrap refits, sensitivity checks and
-      corrections for multiple comparisons.</li>
+    <li><b>Method.</b> Because posts seen by few people naturally have high engagement rates, every post is compared with
+      the typical rate for its reach. Effects are tested per platform with cross-validation, bootstrap refits,
+      sensitivity checks and corrections for multiple comparisons.</li>
     <li><b>Findings.</b> Format is the one choice that clearly matters. <span class="good tag">LinkedIn Documents</span>
-      average 14 points above Image posts after reach; <span class="bad tag">LinkedIn Link posts</span> trail by 3.
-      Content pillar, ICP segment, timing and paid boost show no detectable difference at this sample size.
-      Facebook's recent improvement is part of a quarter-to-quarter swing on a very small audience.</li>
+      average 14 points above Image posts after reach, about three times the typical LinkedIn rate, and the gap holds
+      when Documents are compared only with Image posts from the same quarter. <span class="bad tag">LinkedIn Link
+      posts</span> trail by 3. Content pillar, ICP segment, timing and paid boost show no detectable difference at this
+      sample size, including the segments targeted in Hidalga's 2026 experiments. Facebook's recent improvement is part
+      of a quarter-to-quarter swing on a very small audience.</li>
     <li><b>Deliverable.</b> A web page that adds new exports to the master, reruns the analysis and reports plain
       verdicts (“do more”, “do less”, “keep testing”) in about 40 seconds, entirely in the browser.</li>
   </ul>
 </section>
 
 <h2 id="background">1. Background and goals</h2>
-<p>Hidalga Technologies publishes on LinkedIn, Instagram and Facebook, scheduling posts in Loomly and labelling each one
+<p>Hidalga Technologies publishes on LinkedIn, Instagram and Facebook, scheduling posts in Loomly and labeling each one
   with a content pillar and the ICP segments it targets. The marketing team had performance numbers for every post but
-  no reliable way to tell which choices go with better engagement: raw engagement rates mostly reflect how many
-  people a post reached, and the data was spread across many overlapping exports.</p>
+  no reliable way to tell which choices go with better engagement, and relied on experiments and intuition to decide
+  what to post. Raw engagement rates mostly reflect how many people a post reached, and the data was spread across many
+  overlapping exports, so decisions were not rooted in one source of data.</p>
 <p>The project had two goals:</p>
 <ol>
   <li><b>Find what works.</b> For each platform, identify which choices (format, content pillar, ICP segment, posting
@@ -104,8 +111,23 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);font-si
   <li><b>Hand it over.</b> Give the team a tool they can rerun each month on new exports, with results in plain language
     and no data-science setup.</li>
 </ol>
-<p>All results describe patterns in past posts. They are associations, not proof that a choice causes higher
-  engagement.</p>
+<p>All results are associations found in past posts; no external or large language model is used.</p>
+
+<h3>1.1 Related work and prior practice</h3>
+<p>There is no single engagement-rate formula: industry guides divide interactions by followers, by reach or by
+  impressions, and warn that rates with different denominators should not be compared [1]. Academic studies of brand
+  posts usually model counts of likes and comments as a function of post characteristics such as vividness,
+  interactivity, images and links [2, 3]. Neither approach addresses a problem that dominates small accounts: a rate
+  computed on a few impressions is very noisy, and rates fall as reach grows, so ranking posts by raw rate mostly ranks
+  them by audience size. Health-care performance monitoring faces the same problem with hospital outcome rates and
+  answers it by comparing each unit with what is expected for its size rather than with a single league table [4].</p>
+<p>This project applies that idea to social posts: each post is compared with the typical (median) rate for its reach,
+  estimated by quantile regression [5]. Because ratios used as regression outcomes can mislead [6], a count model of
+  interactions with impressions as the exposure [7] is used as a cross-check. The work also builds on Hidalga's own
+  monthly reports for April to September 2026 [8], prepared by the author, which compared mean raw rates between small
+  groups (for example, Instagram Video at 2.7% against 48.0% for Image in April, on 5 and 7 posts). The August report
+  first described the “reach dilution” of high-reach posts informally; this project measures it and removes it before
+  any comparison.</p>
 
 <h2 id="data">2. Data</h2>
 <h3>2.1 Sources</h3>
@@ -117,12 +139,14 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);font-si
   <li><b>LinkedIn</b> (company page admin exports): the content export, with LinkedIn's own numbers per post and daily
     page metrics, and the visitors export, with daily visitors and visitor demographics.</li>
 </ul>
+<p>Loomly workbooks were exported every month; the LinkedIn exports were pulled less regularly.</p>
 
 <h3>2.2 Building the master workbook</h3>
-<p>The roughly 35 export files were not separate datasets but repeated, overlapping pulls of the same growing accounts.
-  Each monthly Loomly workbook restarts at January 1, so concatenating the files would have counted most posts three to
-  eight times. Consolidation therefore picked the single most complete, most recent source for each record. The main
-  rules, documented in <code>DATA_CLEANING_PLAN.md</code>:</p>
+<p>The roughly 35 export files were not separate datasets but repeated, overlapping pulls of the same growing accounts,
+  although the project began by treating them as separate monthly datasets. Each monthly Loomly workbook restarts at
+  January 1, so concatenating the files would have counted most posts three to eight times. Consolidation therefore
+  picked the single most complete, most recent source for each record. The main rules, documented in
+  <code>DATA_CLEANING_PLAN.md</code>:</p>
 <ul>
   <li>Facebook and Instagram metrics come from Loomly. LinkedIn metrics come from LinkedIn's own content export, with
     Loomly's LinkedIn numbers kept alongside for comparison only. Pillar and segment tags always come from Loomly's
@@ -131,7 +155,7 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);font-si
     non-standard values were corrected. Every post now carries one of the four ICP segments and five pillars.</li>
   <li>One engagement rate for every platform: (reactions + comments + shares + clicks) ÷ impressions × 100. The exported
     rates used different denominators (Loomly's Instagram rate divides by reach), so they were not comparable. Instagram
-    exports carry no clicks or shares, so platforms are analysed separately.</li>
+    exports carry no clicks or shares, so platforms are analyzed separately.</li>
   <li>Superseded files were archived, never deleted, and every merge decision was logged
     (<code>merge_decisions.csv</code>).</li>
 </ul>
@@ -149,41 +173,75 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);font-si
 </div>
 <p>The current master (v3) holds 391 posts: 124 Facebook, 130 Instagram and 137 LinkedIn, from September 23, 2025 to
   September 29, 2026. One Facebook post with zero impressions has no rate, leaving 390 posts for analysis.</p>
+<p><b>The experiment period.</b> Hidalga ran two targeting experiments in 2026, documented in its monthly reports [8]. From
+  April 20 to June 15, content was concentrated on the Oncology Technical Leader segment (two to three Technical posts
+  per week). From June 15 to September 30, the focus moved to the Oncology Operations Leader as the main segment, with the
+  Oncology Financial Leader as a secondary one; by Q3, 84% of posts targeted one or both. The team also shifted formats in
+  Q3, using more Carousel and Multi-Image posts and introducing LinkedIn Documents. The master flags every post from
+  April 1 to September 30, 2026 (217 posts) as in the experiment period, so its effect can be checked in the models.</p>
+
+<div class="tbl">
+<p class="tcap"><b>Table 2. The data at a glance</b> (v3 master, posts with an engagement rate). Rates are percentages;
+  impressions are medians with the middle half in brackets.</p>
+<table>
+  <thead><tr><th>Platform</th><th class="num">Posts</th><th>Posts by format</th><th class="num">Median impressions</th><th class="num">Mean rate</th><th class="num">Median rate</th></tr></thead>
+  <tbody>
+    <tr><td>Facebook</td><td class="num">123</td><td>Image 78, Multi-Image 22, Video 15, Link 8</td><td class="num">17 (12–24)</td><td class="num">13.7</td><td class="num">12.9</td></tr>
+    <tr><td>Instagram</td><td class="num">130</td><td>Image 88, Carousel 28, Video 14</td><td class="num">24 (18–33)</td><td class="num">17.8</td><td class="num">16.9</td></tr>
+    <tr><td>LinkedIn</td><td class="num">137</td><td>Image 77, Link 18, Document 13, Video 13, Multi-Image 10, Simple Status 6</td><td class="num">248 (121–422)</td><td class="num">9.4</td><td class="num">7.2</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Facebook and Instagram posts reach a few dozen people each; LinkedIn posts reach about ten times as many and have
+  lower rates. Video reached far more people than other formats on Facebook (median 95 impressions) and Instagram (159),
+  which is why its raw rates look poor (median 4.1% on both).</p>
 
 <h3>2.3 Updating the master</h3>
 <p>New exports are added with an append-only merge. The update starts from a byte copy of the current master, appends
   only records it does not already have, logs (but never applies) changed numbers for posts already present, then
   re-reads every original cell and checks the old file's hash; any difference deletes the output and stops. Any subset
-  of the exports can be used. Without the LinkedIn content export, new LinkedIn posts fall back to Loomly's numbers, and
-  the tool warns about it.</p>
+  of the exports can be used. Without the LinkedIn content export, new LinkedIn posts fall back to Loomly's numbers, a
+  usable fallback, and the tool warns about it.</p>
 
 <h2 id="methods">3. Methods</h2>
 <h3>3.1 Comparing posts with their reach</h3>
 <p>Engagement rate falls as reach grows (Figure 1): a post seen by 10 people needs one reaction for a 10% rate, while a
   post seen by 1,000 needs a hundred. Without adjusting for this, any choice that tends to reach more people looks
-  worse. For each platform, a cubic spline in log₂(impressions) (four knots) gives the typical rate for a post's reach.
-  A post's <b>lift</b> is its rate minus that typical rate, and it <b>beats its reach</b> when its lift is positive.</p>
+  worse. For each platform, a median regression on a cubic spline in log₂(impressions) (four knots) gives the typical
+  rate for a post's reach. A post's <b>lift</b> is its rate minus that typical rate, and it <b>beats its reach</b> when its
+  lift is above the platform's median lift.</p>
 <figure>
   <img src="img/reach.png" alt="Engagement rate against impressions for each platform, with the typical-rate curve">
   <figcaption><b>Figure 1. Engagement rate falls as reach grows.</b> Each dot is a post (impressions on a log scale); the
     black line is the typical rate for that reach, fitted separately per platform. Lift is the vertical distance from a
-    post to the line. Instagram shows the pattern most clearly; on Facebook most posts reach fewer than 50 people.</figcaption>
+    post to the line. Instagram shows the pattern most clearly; on Facebook most posts reach fewer than 50 people. The
+    ends of the line follow single posts (see the text).</figcaption>
 </figure>
+<p>A median curve is not pulled by unusual posts in the middle of the range, but at each end it passes through the most
+  extreme post. On LinkedIn it starts at 67% because of one post with 3 impressions; on Facebook it dips below zero at 2
+  impressions and climbs to 17% at the single post with 637 impressions. Those end posts get a lift of zero, and their
+  neighbors are measured against a curve shaped by one post. Section 4.1 and Appendix Table A4 show the effect of
+  fixing this three ways (clipping the curve at zero, dropping the 9 posts with fewer than 5 impressions, and also
+  dropping each platform's largest post): both firm verdicts stay the same, and only leaning verdicts move.</p>
 
 <h3>3.2 Stage 1: models</h3>
 <ul>
   <li><b>Unit and features.</b> One row per post. Features: log₂(impressions) as the reach control, the four ICP segments
     and five pillars as 0/1 columns, format, weekend, after 11 a.m., and LinkedIn paid boost.</li>
-  <li><b>Regression</b> on engagement rate: OLS with robust (HC3) standard errors, plus ridge, lasso and elastic net,
-    one model per platform, with a pooled model as a check.</li>
-  <li><b>Classification</b> of whether a post beats its reach: logistic (plain and penalised), decision tree and random
-    forest. The reach curve is fitted on training posts only.</li>
+  <li><b>Regression</b> on engagement rate: OLS with robust (HC3) standard errors [9, 10], plus ridge, lasso and elastic
+    net, one model per platform, with a pooled model of all three platforms as a check.</li>
+  <li><b>Classification</b> of whether a post beats its reach: logistic (plain and penalized), decision tree and random
+    forest [11]. The reach curve is fitted on training posts only.</li>
   <li><b>Validation.</b> Repeated 5-fold cross-validation (10 repeats, 50 splits) on shared splits, with penalties tuned by
-    nested cross-validation; cross-posted content is kept in one fold.</li>
+    nested cross-validation; cross-posted content is kept in one fold. A time-based split (train to June, test July to
+    September) checks how the models do on later posts.</li>
   <li><b>Trust checks.</b> 500 bootstrap refits, permutation importance on held-out folds, five sensitivity variants,
     alternative labels and spline knot counts, effect sizes (Hedges' g, odds ratios, partial R²), Benjamini–Hochberg
-    correction, and a comparison of naive and clustered standard errors for posts that target several segments.</li>
+    correction [12], a negative binomial count model, and a comparison of naive and clustered standard errors for posts
+    that target several segments.</li>
 </ul>
+<p>The main text reports the models used for decisions; the full model comparison, permutation importance, sensitivity
+  variants, count model and pooled model are in the <a href="#appendix">Appendix</a>.</p>
 
 <h3>3.3 Stage 2: verdicts</h3>
 <p>For each option (for example, Document posts on LinkedIn), the tool compares the lift of posts with that option
@@ -192,7 +250,7 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);font-si
   robust standard errors. Both sets of p-values are Benjamini–Hochberg adjusted. Verdicts:</p>
 <ul>
   <li><span class="good tag">Do more</span> / <span class="bad tag">Do less</span>: the factor and the option both pass
-    the adjusted test at 0.05, and the verdict holds when reach is modelled with three or five knots.</li>
+    the adjusted test at 0.05, and the verdict holds when reach is modeled with three or five knots.</li>
   <li><span class="lean tag">Promising</span> / <span class="lean tag">Watch</span>: leaning one way but not settled. The
     tool estimates how many more posts would settle it (80% power).</li>
   <li><b>No clear difference</b>, or <b>Not enough posts yet</b> (fewer than 10).</li>
@@ -203,21 +261,37 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);font-si
 <figure>
   <img src="img/formats.png" alt="Each format compared with Image after reach, with 95% intervals and verdicts">
   <figcaption><b>Figure 2. Lift of each format compared with Image posts on the same platform.</b> Dots are differences in
-    mean lift (percentage points), bars are 95% bootstrap intervals, and post counts are in brackets. Labels show the
-    tool's verdict. LinkedIn Documents are the clear outlier; Facebook formats are indistinguishable.</figcaption>
+    mean lift (percentage points), bars are 95% bootstrap intervals, and post counts are in brackets. The Image baselines
+    have 78 posts on Facebook, 88 on Instagram and 77 on LinkedIn. Labels show the tool's verdict; a format without a
+    label is “No clear difference”, except Facebook Link (8 posts) and LinkedIn Simple Status (6), which are “Not enough
+    posts yet”. LinkedIn Documents are the clear outlier; Facebook formats are indistinguishable.</figcaption>
 </figure>
-<p>LinkedIn Document posts average <b>14 points</b> more lift than Image posts (95% interval 6 to 23), and 77% of them beat
-  their reach. The result holds in every check: all five sensitivity variants, 96% of bootstrap refits, every label
-  definition and knot count, and with the experiment-period flag in the model. All 13 Documents ran between July and
-  September 2026, so a factor specific to that period cannot be fully ruled out. LinkedIn Link posts trail Image posts
-  by 3 points, and only 11% beat their reach. Instagram Carousel (+2.6 points) and LinkedIn Multi-Image (+5.2 points) are
-  promising; Instagram Video tends to underperform (−2.0 points).</p>
-<p>The exploratory analysis suggested video was the weakest format. After reach, video is no different from images on
-  any platform: videos simply reached more people.</p>
+<p>LinkedIn Document posts average <b>14 points</b> more lift than Image posts (95% interval 6 to 23), and 77% (10 of 13)
+  beat their reach. That is a large effect: at the reach Documents typically get (median 79 impressions), the typical
+  LinkedIn rate is about 7.7%, while Documents reached a median of 22.8%, roughly three times as high. In absolute terms,
+  14 points at 79 impressions is about 11 more interactions per post. Documents so far have only run at low reach, so
+  whether the gap holds at LinkedIn's median reach (248 impressions, where it would mean about 35 more interactions) is
+  not yet known. In total interactions, Documents beat the Image posts of the same quarter (median 13 against 9.5) but
+  not Image posts over the whole year, which reached far more people (median 25 interactions on 299 impressions).</p>
+<p>The result holds in every check: all five sensitivity variants, 96% of bootstrap refits, every label definition and
+  knot count, the experiment-period flag, the count model (Documents get 3.3 times the interactions of Image posts at
+  the same reach, 95% interval 2.2 to 4.9) and each of the reach-curve fixes (+13.1 to +14.1 points). All 13 Documents ran
+  between July and September 2026, so the gap could in principle reflect that period. Comparing Documents only with the
+  14 Image posts from the same quarter rules most of this out: the difference is <b>+13.8 points</b> (95% interval 5.8 to
+  22.8, p = 0.01), and Q3 Image posts did no better than earlier ones (+0.9 against +0.4 points, p = 0.68).</p>
+<p>LinkedIn Link posts trail Image posts by 3 points, and only 11% (2 of 18) beat their reach; the count model agrees
+  (0.58 times the interactions). Instagram Carousel (+2.6 points, 68% or 19 of 28 beat their reach) and LinkedIn
+  Multi-Image (+5.2, 7 of 10) are promising; Instagram Video tends to underperform (−2.0 points, 3 of 14). These leaning
+  verdicts are less stable: dropping the edge posts of the reach curve turns Instagram Carousel into “No clear
+  difference” (Appendix Table A4).</p>
+<p>The exploratory analysis and the monthly reports suggested video was the weakest format. After reach, there is no
+  clear difference between video and images on Facebook or LinkedIn, and only a small, unsettled gap on Instagram:
+  videos mostly reached more people. The count model, which controls for reach with a straight line, still finds video
+  lower on Facebook and Instagram, so how video compares depends on how the curve of rate against reach is modeled.</p>
 
 <h3>4.2 Pillar, segment, timing and boost show no detectable difference</h3>
 <div class="tbl">
-<p class="tcap"><b>Table 2. Does each factor matter?</b> Benjamini–Hochberg adjusted p-values of joint Wald tests from a
+<p class="tcap"><b>Table 3. Does each factor matter?</b> Benjamini–Hochberg adjusted p-values of joint Wald tests from a
   regression of lift on every option (robust standard errors). Values below 0.05 (bold) are evidence that the options
   within a factor differ.</p>
 <table>
@@ -231,11 +305,21 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);font-si
   </tbody>
 </table>
 </div>
-<p>Only format passes. No pillar or segment comparison passes an adjusted ANOVA, Welch or Kruskal–Wallis test or a
-  Tukey pair, and effect sizes are small (ω² ≤ 0.05). With about 125 posts per platform, only fairly large differences
-  can be detected, so “no detectable difference” means pillar and segment can be chosen on strategy without giving up
-  measurable engagement, not that they never matter. One methods finding applies throughout: naive standard errors
-  were up to 1.8 times too small because variances differ between groups, so all tests use robust or clustered errors.</p>
+<p>Only format passes. On Instagram the formats differ as a group, and Carousel and Video each pass the adjusted test on
+  their own (p = 0.02), but neither holds when reach is modeled with five knots, so the knot check downgrades them to
+  Promising and Watch rather than Do more and Do less.</p>
+<p>No pillar or segment comparison passes an adjusted ANOVA, Welch or Kruskal–Wallis test or a Tukey pair, and effect
+  sizes are small (ω² ≤ 0.05). This includes the segments Hidalga's experiments targeted: after reach, Technical Leader
+  posts show no clear difference on Facebook or Instagram and tend to underperform slightly on LinkedIn (−2.0 points,
+  “Watch”); Operations Leader posts lean positive on Facebook (+3.8, “Promising”) and negative on Instagram (−2.3,
+  “Watch”). This matches the monthly reports, which found all four segments within a few points of each other on raw
+  rates.</p>
+<p>The data can only detect fairly large differences. With 80% power at the 0.05 level, the smallest difference in lift
+  that a tag used on a fifth of posts could reveal is about 5.8 points on Facebook, 3.2 on Instagram and 4.5 on LinkedIn;
+  for a fifty-fifty split it is 4.7, 2.6 and 3.6. “No detectable difference” therefore means that pillar and segment do
+  not change lift by more than about 3 to 6 points, so they can be chosen on strategy without giving up measurable
+  engagement; smaller effects cannot be ruled out. One methods finding applies throughout: naive standard errors were up
+  to 1.8 times too small because variances differ between groups, so all tests use robust or clustered errors.</p>
 
 <h3>4.3 How predictable are posts?</h3>
 <figure>
@@ -244,26 +328,36 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);font-si
     Left: share of variation in engagement rate explained (0 = no better than predicting the average). Right: how well
     the model ranks posts that beat their reach above those that do not (0.5 = guessing).</figcaption>
 </figure>
-<p>Instagram's rate is partly predictable (R² 0.44), almost entirely through reach. Facebook's is not (R² −0.05), and
-  LinkedIn's is close to zero on average but varies widely between splits; without a single 3-impression outlier it
-  reaches 0.19. Whether a post beats its reach is predicted at an AUC of 0.64–0.67 on every platform. Those numbers are
-  good enough to rank a content plan, not to promise a number for a single post, and the tool labels Facebook's
-  planned-post scores as rough.</p>
+<p>Instagram's rate is partly predictable (R² 0.44), almost entirely through reach: a model with reach alone does as
+  well (R² 0.46), and shuffling reach is the only change that hurts it (Appendix Tables A1 and A2). Facebook's rate is
+  not predictable (R² −0.05), and LinkedIn's is close to zero on average but varies widely between splits; without a
+  single 3-impression outlier it reaches 0.19. Whether a post beats its reach is predicted at an AUC of 0.64–0.67 on
+  every platform, and on LinkedIn the signal comes from format (permutation importance 0.11–0.12).</p>
+<p>Random cross-validation mixes earlier and later posts, but the tool is used to look ahead. Trained on posts up to June
+  2026 and tested on July to September, LinkedIn keeps most of its ranking ability (AUC 0.61–0.62, against 0.65–0.66),
+  and Instagram's rate stays predictable through reach (R² 0.46). Instagram's beat-its-reach ranking falls to chance
+  (0.50–0.54), and Facebook's falls below it (0.29–0.40): the first half of the year did not anticipate Facebook's strong
+  third quarter. The scores are good enough to rank a LinkedIn content plan, not to promise a number for a single post,
+  and the tool labels Facebook's planned-post scores as rough.</p>
 
 <h3>4.4 Facebook's recent rise is a swing, not a trend</h3>
 <figure>
   <img src="img/quarters.png" alt="Share of posts beating their reach by quarter for each platform" style="width:78%">
   <figcaption><b>Figure 4. Share of posts that beat their reach, by quarter</b> (quarters with at least 10 posts; the dashed
-    line marks 50%). Facebook alternates between low and high quarters; LinkedIn's Q3 rise comes from its Document
-    posts.</figcaption>
+    line marks 50%). Facebook alternates between low and high quarters; LinkedIn's Q3 rise comes mostly from its
+    Document posts; Instagram's Q3 dip is within normal variation.</figcaption>
 </figure>
 <p>The tool's 90-day check flagged Facebook as doing better recently (71% of recent posts beat their reach, against 38%
-  before). Facebook's quarters run 18%, 61%, 27% and 69%. The differences between quarters are clear (joint Wald
-  p &lt; 0.001), but no recorded choice explains them: not format, pillar, segment or timing, and not follower growth,
-  which rose steadily from 6 to 18. The Q2–Q3 experiment period has no effect on lift on any platform once content is
-  in the model. With a median of 17 impressions per Facebook post, one or two interactions move a rate by 5 to 15
-  points. The recent rise is the latest upswing of this pattern, and the next quarter may swing back. The tool's reports
-  now carry a caution note for Facebook.</p>
+  before). Facebook's quarters run 18% (3 of 17), 61% (20 of 33), 27% (10 of 37) and 69% (25 of 36). The differences
+  between quarters are clear (joint Wald p &lt; 0.001), but no recorded choice explains them: not format, pillar,
+  segment or timing, and not follower growth, which rose steadily from 6 to 18. With a median of 17 impressions per
+  Facebook post, one or two interactions move a rate by 5 to 15 points. The recent rise is the latest upswing of this
+  pattern, and the next quarter may swing back. The tool's reports now carry a caution note for Facebook.</p>
+<p>Instagram moved the other way, from 64% (23 of 36) of posts beating their reach in Q2 to 43% (15 of 35) in Q3. The drop
+  is not statistically clear (difference in lift p = 0.31; share p = 0.10), and no quarter effect remains once content
+  is in the model. It falls mostly on Image posts (67% to 33%), in a quarter when 20 of 35 Instagram posts were Thought
+  Leadership. LinkedIn's Q3 rise to 68% is mostly the Documents: without them, recent LinkedIn lift is +1.1 points. The
+  experiment period itself has no effect on lift on any platform once content is in the model.</p>
 
 <h2 id="tool">5. The recommendation tool</h2>
 <p>The tool is a web page at <a href="https://graceschmidt1.github.io/MSDS-Capstone-26/">graceschmidt1.github.io/MSDS-Capstone-26</a>,
@@ -272,13 +366,13 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);font-si
   LinkedIn exports and a plan of upcoming posts; click <b>Make recommendations</b> (about 40 seconds); then download the
   new master and read the results.</p>
 <figure>
-  <img src="img/tool_update.png" alt="The tool's Data update tab after adding the September Loomly workbook">
+  <img src="img/tool_update_print.png" alt="The tool's Data update tab after adding the September Loomly workbook" style="width:80%">
   <figcaption><b>Figure 5. The Data update tab.</b> Adding the September Loomly workbook to v1 rebuilds v2 exactly: 17
     new posts, with warnings for 3 posts missing tags and 6 LinkedIn posts that use Loomly's numbers because the
     LinkedIn content export was not included.</figcaption>
 </figure>
 <figure>
-  <img src="img/tool_linkedin.png" alt="The LinkedIn results tab with the 90-day check and verdicts">
+  <img src="img/tool_linkedin_print.png" alt="The LinkedIn results tab with the 90-day check and verdicts" style="width:80%">
   <figcaption><b>Figure 6. The LinkedIn results tab.</b> The 90-day check, the reliability of planned-post scores, and the
     verdicts in plain language; a chart of every option follows below. Results download as an Excel workbook, a
     one-page HTML report, or all files.</figcaption>
@@ -287,6 +381,8 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);font-si
   files that are not one of the known exports are refused with a clear message; two copies of the same export are
   refused; unknown post formats, untagged posts and LinkedIn posts on Loomly's numbers raise warnings; and if the
   exports hold nothing new, no new master is made.</p>
+<p><b>Status.</b> Hidalga has not run the tool yet. It will be handed over in a walkthrough with Joshua, Hidalga's
+  CEO, using the live page and the September exports.</p>
 
 <h2 id="recs">6. Recommendations</h2>
 <h3>Content</h3>
@@ -295,8 +391,10 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);font-si
   <li><span class="bad tag">Do less</span> LinkedIn Link posts; carry the link in a Document or image post instead.</li>
   <li><span class="lean tag">Keep testing</span> Instagram Carousel (about 15 more posts would settle it) and LinkedIn
     Multi-Image.</li>
-  <li>Choose pillar and segment on strategy; past engagement does not separate them.</li>
+  <li>Choose pillar and segment on strategy; past engagement does not separate them by more than a few points.</li>
   <li>Read Facebook changes with caution until the audience is larger.</li>
+  <li>Report total interactions next to the rate, as the August report suggested, so that high-reach posts are not
+    judged on rate alone.</li>
 </ul>
 <h3>Process</h3>
 <ul>
@@ -310,19 +408,25 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);font-si
 
 <h2 id="limits">7. Limitations and next steps</h2>
 <ul>
-  <li><b>Sample size.</b> 390 posts, about 125 per platform; only fairly large effects can be detected. The original goal
-    of about 550 posts was not reachable because post-level exports before September 2025 are not available.</li>
+  <li><b>Sample size.</b> 390 posts, about 125 per platform; only differences of roughly 3 to 6 points in lift can be
+    detected (Section 4.2). The original goal of about 550 posts was not reachable because post-level exports before
+    September 2025 are not available.</li>
   <li><b>Association, not cause.</b> Choices were not assigned at random. The experiment-period flag covers every post
-    from April to September 2026, so it cannot be told apart from a time trend over the same months.</li>
+    from April to September 2026, so it cannot be told apart from a time trend over the same months. The two
+    experiments changed which segments were targeted, and the Q3 move to new formats was a planned shift rather than a
+    randomized test, so neither proves that a format causes higher engagement.</li>
+  <li><b>Reach curve.</b> The typical-rate curve is shaped by single posts at its ends; firm verdicts do not depend on
+    it, but leaning verdicts can (Appendix Table A4).</li>
+  <li><b>Looking ahead.</b> Trained on the first half of 2026, the models predicted Q3 well only on LinkedIn (Section 4.3).</li>
   <li><b>Truncated text.</b> Post text in the exports is cut at 200 characters, so post length and calls to action
     cannot be tested.</li>
   <li><b>Instagram metrics</b> lack clicks and shares, so Instagram rates are not directly comparable with the other
     platforms.</li>
 </ul>
 <p>Next steps, in order of value: a planned format test (for example, alternating Document and Image posts on matched
-  topics for a quarter) to move from association to cause; full post text from Loomly to test length and calls to
-  action; day of week, posting hour and number of segments as features; and linking Loomly click data to individual
-  posts.</p>
+  topics and at similar reach for a quarter) to move from association to cause and to see whether Documents keep their
+  lead at higher reach; full post text from Loomly to test length and calls to action; day of week, posting hour and
+  number of segments as features; and linking Loomly click data to individual posts.</p>
 
 <h2 id="repro">8. Reproducibility</h2>
 <ul>
@@ -336,9 +440,147 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);font-si
   <li>Every result is logged in <code>FINDINGS.md</code> with the run and commit that produced it; data decisions are in
     <code>DATA_CLEANING_PLAN.md</code> and <code>data/merge_decisions.csv</code>.</li>
   <li>Figures in this report come from <code>presentation/make_figures.py</code>, using runs
-    <code>2026-11-17_recommendations</code> (Figure 2, Table 2) and <code>2026-11-04_eval_framework</code> (Figure 3),
-    and the v3 master (Figures 1 and 4).</li>
+    <code>2026-11-17_recommendations</code> (Figure 2, Table 3) and <code>2026-11-04_eval_framework</code> (Figure 3),
+    and the v3 master (Figures 1 and 4). Appendix Tables A1–A3 come from runs <code>2026-10-25_step4_importance</code>,
+    <code>2026-10-25_step5_sensitivity</code>, <code>2026-11-03_eval_label_reach_spline</code> and
+    <code>2026-11-04_eval_framework</code>; Tables A4–A5 and the descriptive and power figures come from the checks
+    logged in <code>FINDINGS.md</code> (December 2026).</li>
 </ul>
+
+<h2 id="refs">9. References</h2>
+<ol class="refs">
+  <li>Hootsuite. How to calculate engagement rate. <a href="https://blog.hootsuite.com/calculate-engagement-rate/">blog.hootsuite.com/calculate-engagement-rate</a> (accessed December 2026).</li>
+  <li>de Vries, L., Gensler, S., &amp; Leeflang, P. S. H. (2012). Popularity of brand posts on brand fan pages: An
+    investigation of the effects of social media marketing. <i>Journal of Interactive Marketing, 26</i>(2), 83–91.
+    https://doi.org/10.1016/j.intmar.2012.01.003</li>
+  <li>Sabate, F., Berbegal-Mirabent, J., Cañabate, A., &amp; Lebherz, P. R. (2014). Factors influencing popularity of
+    branded content in Facebook fan pages. <i>European Management Journal, 32</i>(6), 1001–1011.
+    https://doi.org/10.1016/j.emj.2014.05.001</li>
+  <li>Spiegelhalter, D. J. (2005). Funnel plots for comparing institutional performance. <i>Statistics in Medicine,
+    24</i>(8), 1185–1202. https://doi.org/10.1002/sim.1970</li>
+  <li>Koenker, R., &amp; Bassett, G. (1978). Regression quantiles. <i>Econometrica, 46</i>(1), 33–50.</li>
+  <li>Kronmal, R. A. (1993). Spurious correlation and the fallacy of the ratio standard revisited. <i>Journal of the
+    Royal Statistical Society, Series A, 156</i>(3), 379–392. https://doi.org/10.2307/2983064</li>
+  <li>Cameron, A. C., &amp; Trivedi, P. K. (2013). <i>Regression analysis of count data</i> (2nd ed.). Cambridge
+    University Press.</li>
+  <li>Hidalga Technologies (2026). Internal social media reports: Marketing Analytics Report, April 2026; Social Media
+    Performance Report, May 2026; Technical Segment Experiment wrap-up, June 2026; Q3 Social Media Report, June 15 – July
+    27, 2026; Q1–Q3 Content Experiment Results, August and September 2026. Prepared by G. Schmidt. Not public.</li>
+  <li>MacKinnon, J. G., &amp; White, H. (1985). Some heteroskedasticity-consistent covariance matrix estimators with
+    improved finite sample properties. <i>Journal of Econometrics, 29</i>(3), 305–325.</li>
+  <li>Long, J. S., &amp; Ervin, L. H. (2000). Using heteroscedasticity consistent standard errors in the linear regression
+    model. <i>The American Statistician, 54</i>(3), 217–224. https://doi.org/10.2307/2685594</li>
+  <li>Breiman, L. (2001). Random forests. <i>Machine Learning, 45</i>(1), 5–32. https://doi.org/10.1023/A:1010933404324</li>
+  <li>Benjamini, Y., &amp; Hochberg, Y. (1995). Controlling the false discovery rate: A practical and powerful approach to
+    multiple testing. <i>Journal of the Royal Statistical Society, Series B, 57</i>(1), 289–300.
+    https://doi.org/10.1111/j.2517-6161.1995.tb02031.x</li>
+</ol>
+
+<h2 id="appendix">Appendix: supporting results</h2>
+<p>These tables show the results behind the methods listed in Section 3.2. All cross-validated numbers are means over the
+  same 50 splits (5-fold × 10 repeats) with ± 1 standard deviation where shown.</p>
+
+<div class="tbl">
+<p class="tcap"><b>Table A1. Model comparison on held-out posts.</b> Top: R² of engagement rate. Bottom: AUC for whether a
+  post beats its reach (0.5 = guessing). Best non-reference model per platform in bold.</p>
+<table>
+  <thead><tr><th>Model</th><th class="num">Facebook</th><th class="num">Instagram</th><th class="num">LinkedIn</th><th class="num">Pooled</th></tr></thead>
+  <tbody>
+    <tr><td colspan="5"><b>Regression, R² of rate</b></td></tr>
+    <tr><td>Predict the mean (reference)</td><td class="num">−0.05</td><td class="num">−0.06</td><td class="num">−0.07</td><td class="num">−0.01</td></tr>
+    <tr><td>Reach only, straight line</td><td class="num">−0.06</td><td class="num">0.43</td><td class="num">−0.24</td><td class="num">0.17</td></tr>
+    <tr><td>Reach only, spline</td><td class="num"><b>0.04</b></td><td class="num"><b>0.46</b></td><td class="num">−0.74</td><td class="num">0.20</td></tr>
+    <tr><td>OLS, all features</td><td class="num">−0.20</td><td class="num">0.37</td><td class="num">−0.34</td><td class="num">0.22</td></tr>
+    <tr><td>Ridge</td><td class="num">−0.04</td><td class="num">0.41</td><td class="num">0.00</td><td class="num">0.23</td></tr>
+    <tr><td>Lasso</td><td class="num">−0.07</td><td class="num">0.44</td><td class="num"><b>0.00</b></td><td class="num">0.24</td></tr>
+    <tr><td>Elastic net</td><td class="num">−0.05</td><td class="num">0.44</td><td class="num">−0.01</td><td class="num"><b>0.24</b></td></tr>
+    <tr><td colspan="5"><b>Classification, AUC of beating reach</b></td></tr>
+    <tr><td>Logistic</td><td class="num">0.59</td><td class="num">0.65</td><td class="num">0.64</td><td class="num">0.60</td></tr>
+    <tr><td>Ridge logistic</td><td class="num">0.60</td><td class="num">0.66</td><td class="num"><b>0.66</b></td><td class="num">0.60</td></tr>
+    <tr><td>Lasso logistic</td><td class="num">0.50</td><td class="num">0.59</td><td class="num">0.61</td><td class="num">0.56</td></tr>
+    <tr><td>Elastic net logistic</td><td class="num">0.51</td><td class="num">0.59</td><td class="num">0.63</td><td class="num">0.57</td></tr>
+    <tr><td>Decision tree</td><td class="num">0.52</td><td class="num">0.61</td><td class="num">0.58</td><td class="num">0.54</td></tr>
+    <tr><td>Random forest</td><td class="num"><b>0.64</b></td><td class="num"><b>0.67</b></td><td class="num">0.65</td><td class="num"><b>0.64</b></td></tr>
+  </tbody>
+</table>
+</div>
+<p class="tnote">Standard deviations across splits are about 0.1 for AUC and 0.07–0.30 for R² (LinkedIn's reach-only
+  spline: 1.4, from the 3-impression post), so differences under about 0.05 are not meaningful. The pooled model fits all
+  three platforms together with platform indicators; it confirms the per-platform picture (Document +9.3 points,
+  Link −4.7, both p ≤ 0.05).</p>
+
+<div class="tbl">
+<p class="tcap"><b>Table A2. Permutation importance:</b> drop in held-out AUC when one group of features is shuffled
+  (elastic net logistic / random forest). Larger = the model relies on it more.</p>
+<table>
+  <thead><tr><th>Feature group</th><th class="num">Facebook</th><th class="num">Instagram</th><th class="num">LinkedIn</th></tr></thead>
+  <tbody>
+    <tr><td>Format</td><td class="num">0.01 / 0.01</td><td class="num">0.04 / 0.06</td><td class="num"><b>0.12 / 0.11</b></td></tr>
+    <tr><td>ICP segment</td><td class="num">0.01 / 0.05</td><td class="num">0.04 / 0.06</td><td class="num">0.00 / 0.02</td></tr>
+    <tr><td>Content pillar</td><td class="num">0.00 / 0.04</td><td class="num">0.02 / 0.03</td><td class="num">0.02 / 0.04</td></tr>
+    <tr><td>Reach</td><td class="num">0.00 / 0.06</td><td class="num">0.00 / 0.01</td><td class="num">0.00 / 0.01</td></tr>
+    <tr><td>Timing</td><td class="num">0.00 / 0.03</td><td class="num">−0.01 / −0.01</td><td class="num">0.01 / 0.00</td></tr>
+    <tr><td>Paid boost</td><td class="num">–</td><td class="num">–</td><td class="num">−0.01 / 0.00</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="tnote">For the rate itself (before reach is removed), shuffling reach costs Instagram's elastic net 3.2 points of
+  mean absolute error and every other group less than 0.06, which is why Instagram's R² is almost entirely reach.</p>
+
+<div class="tbl">
+<p class="tcap"><b>Table A3. Sensitivity variants</b> (Stage 1 OLS of LinkedIn engagement rate, robust standard errors):
+  coefficient in points with 95% interval. Stage 1 controls for reach with a straight line, so its Document effect is
+  smaller than the 14-point lift.</p>
+<table>
+  <thead><tr><th>Variant</th><th class="num">Document vs. Image</th><th class="num">Link vs. Image</th></tr></thead>
+  <tbody>
+    <tr><td>Main specification</td><td class="num">+12.5 (1.2 to 23.8)</td><td class="num">−0.2 (−6.8 to 6.3)</td></tr>
+    <tr><td>Experiment-period flag added</td><td class="num">+12.7 (1.6 to 23.7)</td><td class="num">−0.5 (−6.2 to 5.2)</td></tr>
+    <tr><td>Weighted by impressions</td><td class="num">+18.2 (7.5 to 28.9)</td><td class="num">−3.1 (−4.8 to −1.4)</td></tr>
+    <tr><td>Log(1 + rate) outcome</td><td class="num">+8.4 (2.7 to 14.2)</td><td class="num">−3.7 (−7.4 to 0.1)</td></tr>
+    <tr><td>No reach control</td><td class="num">+14.6 (5.9 to 23.3)</td><td class="num">+0.3 (−7.3 to 7.8)</td></tr>
+    <tr><td>Most influential post dropped</td><td class="num">+15.8 (6.8 to 24.8)</td><td class="num">−3.4 (−5.1 to −1.6)</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="tnote">The Document effect is positive with an interval above zero in all six. The Link effect depends on how
+  reach and outliers are handled in Stage 1; on lift it is −2.9 to −3.1 points under every reach-curve variant (Table A4),
+  and the count model gives 0.58 times the interactions.</p>
+
+<div class="tbl">
+<p class="tcap"><b>Table A4. Checks of the Stage 2 verdicts.</b> Difference in lift against Image posts (points) and the
+  tool's verdict under each check.</p>
+<table>
+  <thead><tr><th>Check</th><th class="num">LinkedIn Document</th><th class="num">LinkedIn Link</th><th class="num">Instagram Carousel</th><th>Verdicts changed</th></tr></thead>
+  <tbody>
+    <tr><td>Main (as reported)</td><td class="num">+14.1 Do more</td><td class="num">−2.9 Do less</td><td class="num">+2.6 Promising</td><td>–</td></tr>
+    <tr><td>Reach curve clipped at 0</td><td class="num">+14.1 Do more</td><td class="num">−2.9 Do less</td><td class="num">+2.6 Promising</td><td>none</td></tr>
+    <tr><td>Posts under 5 impressions dropped (9)</td><td class="num">+13.2 Do more</td><td class="num">−3.0 Do less</td><td class="num">+2.6 Promising</td><td>4 leaning verdicts on tags</td></tr>
+    <tr><td>Also each platform's largest post dropped</td><td class="num">+13.1 Do more</td><td class="num">−3.1 Do less</td><td class="num">+2.3 No clear difference</td><td>6 leaning verdicts</td></tr>
+    <tr><td>Q3 2026 only (vs. 14 Q3 Image posts)</td><td class="num">+13.8 (p = 0.01)</td><td class="num">–</td><td class="num">–</td><td>–</td></tr>
+    <tr><td>Count model, interactions ratio at equal reach</td><td class="num">× 3.3 (2.2–4.9)</td><td class="num">× 0.58 (0.47–0.73)</td><td class="num">× 1.19 (1.07–1.34)</td><td>–</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="tnote">The count model is a negative binomial regression of interactions on the same features, with
+  log(impressions) as the exposure and robust standard errors; a Poisson model gives the same ratios.</p>
+
+<div class="tbl">
+<p class="tcap"><b>Table A5. Looking ahead:</b> models trained on posts up to June 30, 2026 and tested on July–September
+  (Facebook 87 / 36 posts, Instagram 95 / 35, LinkedIn 100 / 37), compared with random cross-validation.</p>
+<table>
+  <thead><tr><th>Measure</th><th class="num">Facebook</th><th class="num">Instagram</th><th class="num">LinkedIn</th></tr></thead>
+  <tbody>
+    <tr><td>R² of rate, elastic net (cross-validated)</td><td class="num">−0.47 (−0.05)</td><td class="num">0.46 (0.44)</td><td class="num">−0.25 (−0.01)</td></tr>
+    <tr><td>R² of rate, reach only</td><td class="num">−0.35</td><td class="num">0.52</td><td class="num">−0.08</td></tr>
+    <tr><td>AUC, ridge logistic (cross-validated)</td><td class="num">0.29 (0.60)</td><td class="num">0.50 (0.66)</td><td class="num">0.61 (0.66)</td></tr>
+    <tr><td>AUC, random forest (cross-validated)</td><td class="num">0.40 (0.64)</td><td class="num">0.54 (0.67)</td><td class="num">0.62 (0.65)</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="tnote">No Documents appear before July, so this split cannot learn the Document effect; LinkedIn's AUC is the
+  same (0.61) with Documents left out of the test posts. 75% of Facebook's test posts beat their reach, against 47%
+  overall.</p>
 
 <footer>Which posts work? · Grace Schmidt · MSDS Capstone, Fall 2026 · Prepared for Hidalga Technologies</footer>
 </main>
