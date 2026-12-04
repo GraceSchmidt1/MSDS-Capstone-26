@@ -20,6 +20,8 @@ Writes outputs/runs/<YYYY-MM-DD>_<tag>/ containing
     linkedin_reach.csv       LinkedIn impressions and interactions by format and period
     quarters.csv             share beating reach and mean lift by platform × quarter
     quarter_tests.csv        Instagram Q2 vs Q3 lift (Welch) and share (Fisher)
+    reach_drop.csv           LinkedIn's Q3 reach drop: monthly medians and the explanations checked (boost, timing,
+                             data source, export age, and Q3's impressions ratio after format, pillar, boost and timing)
 """
 from __future__ import annotations
 
@@ -33,6 +35,7 @@ from dataclasses import replace
 import numpy as np
 import pandas as pd
 import statsmodels.api as sm
+import statsmodels.formula.api as smf
 from scipy import stats
 from sklearn.metrics import r2_score, roc_auc_score
 from sklearn.preprocessing import SplineTransformer
@@ -267,6 +270,46 @@ def quarters(perf):
     return q[["platform", "Q", "posts", "beat", "share_beat", "mean_lift", "impressions_median"]], tests
 
 
+def reach_drop(prepared):
+    """LinkedIn reach fell in Q3 2026: which recorded factors could explain it? One row per check."""
+    L = prepared[prepared["PLATFORM"] == "LinkedIn"].copy()
+    date = pd.to_datetime(L["DATE"])
+    L["Q"] = pd.PeriodIndex(date, freq="Q").astype(str)
+    L["month"] = date.dt.to_period("M").astype(str)
+    L["export_age_days"] = (pd.to_datetime(L["SOURCE_PULL_DATE"]) - date).dt.days
+    L["log_impressions"] = np.log(L["IMPRESSIONS"].clip(lower=1))
+    L["q3"] = (L["Q"] == "2026Q3").astype(int)
+    rows = []
+
+    def add(check, group, d, **extra):
+        rows.append({"check": check, "group": group, "posts": len(d), "impressions_median": d["IMPRESSIONS"].median(),
+                     **extra})
+
+    for m, d in L.groupby("month"):
+        add("by month", m, d, boosted_posts=int(d["BOOSTED"].sum()))
+    for q, d in L.groupby("Q"):
+        gaps = pd.to_datetime(d["DATE"]).sort_values().diff().dt.days
+        add("by quarter", q, d, boosted_posts=int(d["BOOSTED"].sum()), median_days_between_posts=gaps.median(),
+            share_weekend=d["WEEKEND"].mean(), share_after_11=d["AFTER_11"].mean(),
+            median_export_age_days=d["export_age_days"].median())
+        add("Image posts by quarter", q, d[d["FORMAT"] == "Image"])
+    q3 = L[L["Q"] == "2026Q3"]
+    for src, d in q3.groupby("ENGAGEMENT_SOURCE"):
+        add("Q3 by data source", src, d)
+    native = q3[q3["ENGAGEMENT_SOURCE"] != "Loomly"]
+    rho = stats.spearmanr(native["export_age_days"], native["IMPRESSIONS"])
+    for old, d in native.groupby(native["export_age_days"] >= 40):
+        add("Q3 native by export age", "40+ days" if old else "under 40 days", d,
+            spearman_age_vs_impressions=rho.statistic, spearman_p=rho.pvalue)
+    for name, formula in [("unadjusted", "log_impressions ~ q3"),
+                          ("adjusted", "log_impressions ~ q3 + C(FORMAT) + C(CONTENT_PILLAR) + BOOSTED + WEEKEND + AFTER_11")]:
+        fit = smf.ols(formula, L).fit(cov_type="HC3")
+        lo, hi = np.exp(fit.conf_int().loc["q3"])
+        rows.append({"check": "Q3 impressions ratio vs earlier (log-impressions OLS, HC3)", "group": name, "posts": len(L),
+                     "ratio": np.exp(fit.params["q3"]), "ratio_ci_lo": lo, "ratio_ci_hi": hi, "p": fit.pvalues["q3"]})
+    return pd.DataFrame(rows)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--config", default=str(DEFAULT_CONFIG))
@@ -299,6 +342,7 @@ def main(argv=None):
     q, tests = quarters(perf)
     q.to_csv(out / "quarters.csv", index=False)
     tests.to_csv(out / "quarter_tests.csv", index=False)
+    reach_drop(prepared).to_csv(out / "reach_drop.csv", index=False)
 
     run_info = {"tag": args.tag, "created": dt.datetime.now().isoformat(timespec="seconds"),
                 "master": config["master"], "master_sha256": master_sha, "git": git_info(),
